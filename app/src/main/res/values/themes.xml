@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SaadJobCopilot" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:statusBarColor">@color/night</item>
+        <item name="android:navigationBarColor">@color/night</item>
+        <item name="colorPrimary">@color/signal</item>
+        <item name="colorOnPrimary">@color/signal_ink</item>
+        <item name="colorSurface">@color/panel</item>
+        <item name="colorOnSurface">@color/fg</item>
+    </style>
+</resources>

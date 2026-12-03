@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/panel_root"
+    android:layout_width="320dp"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_panel_card"
+    android:elevation="14dp"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Top Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_panel_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="SAAD AI COPILOT"
+            android:textColor="@color/signal"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08" />
+
+        <TextView
+            android:id="@+id/tv_match_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_ghost_btn"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="READY"
+            android:textColor="@color/signal"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btn_minimize"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_ghost_btn"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="@color/fg"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- Detected Screen Info -->
+    <TextView
+        android:id="@+id/tv_detected_context"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Open a LinkedIn or Indeed job posting, then tap Scan &amp; Fill."
+        android:textColor="@color/fg"
+        android:textSize="13sp"
+        android:maxLines="3"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/tv_status_log"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Human-in-the-loop: fills visible fields &amp; drafts answers; you review and tap Submit."
+        android:textColor="@color/fg_muted"
+        android:textSize="11sp" />
+
+    <!-- Primary Actions -->
+    <Button
+        android:id="@+id/btn_scan_and_fill"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_signal_btn"
+        android:text="Scan Job &amp; Pre-Fill Fields"
+        android:textAllCaps="false"
+        android:textColor="@color/signal_ink"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_copy_cover"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_ghost_btn"
+            android:text="Copy AI Note"
+            android:textAllCaps="false"
+            android:textColor="@color/fg"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btn_log_applied"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_ghost_btn"
+            android:text="Log Applied ✓"
+            android:textAllCaps="false"
+            android:textColor="@color/signal"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- Quick 1-Tap Copy Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/chip_copy_email"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/bg_input"
+            android:gravity="center"
+            android:text="Email"
+            android:textColor="@color/fg_muted"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/chip_copy_phone"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/bg_input"
+            android:gravity="center"
+            android:text="Phone"
+            android:textColor="@color/fg_muted"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/chip_copy_portfolio"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_input"
+            android:gravity="center"
+            android:text="Portfolio"
+            android:textColor="@color/fg_muted"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Generated Preview Box -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="110dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_input"
+        android:padding="10dp">
+
+        <TextView
+            android:id="@+id/tv_ai_output"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ready for IT Manager, Infrastructure, Odoo ERP &amp; AI Automation roles (Remote Global + Karachi/UAE/KSA)."
+            android:textColor="@color/fg_muted"
+            android:textSize="11.5sp"
+            android:lineSpacingExtra="2dp" />
+    </ScrollView>
+
+</LinearLayout>

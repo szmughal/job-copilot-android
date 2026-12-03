@@ -1,0 +1,51 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --stacktrace
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk SaadJobCopilot.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SaadJobCopilot-APK
+          path: SaadJobCopilot.apk
+
+      - name: Publish Latest APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Saad Job Copilot Android APK (v1.0.0)
+          body: |
+            Floating Signal-themed Android Job Copilot for LinkedIn & Indeed.
+            - Draggable floating **SZ** icon overlay (`SYSTEM_ALERT_WINDOW`)
+            - Human-in-the-loop LinkedIn & Indeed job matcher + form pre-filler (`AccessibilityService`)
+            - Pre-loaded with Saad Zafar's finalized CV (`8+ years`, `Cisco`, `Linux`, `Odoo ERP`, `Symantec SEPM`, `Statement Ops OCR`, `AI Lead Scrapers`, `GoHighLevel + Meta`, `8+ Live Websites`, `AEO/GEO`)
+            - Optional Gemini API key + offline CV engine + built-in Applied Jobs Tracker
+          files: SaadJobCopilot.apk

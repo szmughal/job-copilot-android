@@ -40,12 +40,10 @@ jobs:
       - name: Publish Latest APK Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: Saad Job Copilot Android APK (v1.0.0)
+          tag_name: v1.1.0
+          name: Saad Job Copilot Android APK (v1.1.0)
           body: |
-            Floating Signal-themed Android Job Copilot for LinkedIn & Indeed.
-            - Draggable floating **SZ** icon overlay (`SYSTEM_ALERT_WINDOW`)
-            - Human-in-the-loop LinkedIn & Indeed job matcher + form pre-filler (`AccessibilityService`)
-            - Pre-loaded with Saad Zafar's finalized CV (`8+ years`, `Cisco`, `Linux`, `Odoo ERP`, `Symantec SEPM`, `Statement Ops OCR`, `AI Lead Scrapers`, `GoHighLevel + Meta`, `8+ Live Websites`, `AEO/GEO`)
-            - Optional Gemini API key + offline CV engine + built-in Applied Jobs Tracker
+            Floating Signal-themed Android Job Copilot for LinkedIn & Indeed (v1.1.0).
+            - Fixed multi-window Accessibility scanning (`AccessibilityService.windows` + `FLAG_NOT_FOCUSABLE` overlay) so tapping Scan reads LinkedIn, Indeed, and Chrome/Samsung Browser apply screens instantaneously without hiding the overlay.
+            - Added instant status feedback, Easy Apply detection, and smart match scoring.
           files: SaadJobCopilot.apk

@@ -184,7 +184,7 @@ class FloatingCopilotService : Service() {
             WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.WRAP_CONTENT,
             overlayType(),
-            WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.CENTER
@@ -194,50 +194,55 @@ class FloatingCopilotService : Service() {
         val tvDetectedContext = view.findViewById<TextView>(R.id.tv_detected_context)
         val tvStatusLog = view.findViewById<TextView>(R.id.tv_status_log)
         val tvAiOutput = view.findViewById<TextView>(R.id.tv_ai_output)
+        val btnScanAndFill = view.findViewById<Button>(R.id.btn_scan_and_fill)
 
         view.findViewById<TextView>(R.id.btn_minimize).setOnClickListener {
             togglePanel()
         }
 
-        view.findViewById<Button>(R.id.btn_scan_and_fill).setOnClickListener {
+        btnScanAndFill.setOnClickListener {
             val acc = JobFormAccessibilityService.instance
             if (acc == null) {
-                tvStatusLog.text = "Enable 'Saad Job Copilot Assistant' in Android Accessibility Settings first."
-                Toast.makeText(this, "Enable Accessibility Assistant in Settings", Toast.LENGTH_SHORT).show()
+                tvMatchBadge.text = "ENABLE A11Y"
+                tvStatusLog.text = "Accessibility Service is OFF. Open Saad Job Copilot -> Enable Accessibility Assistant."
+                Toast.makeText(this, "Enable Accessibility Assistant in Settings", Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
 
-            // Briefly hide our panel so LinkedIn/Indeed is the active root window
-            view.visibility = View.GONE
-            view.postDelayed({
-                val report = acc.scanAndPreFillVisibleForm()
-                view.visibility = View.VISIBLE
+            btnScanAndFill.text = "Scanning..."
+            tvStatusLog.text = "Reading visible LinkedIn / Indeed window..."
 
-                latestSource = report.snapshot.sourceApp
-                latestHeadline = report.snapshot.headline
-                val match = ProfileData.scoreJobText(report.snapshot.fullText)
-                latestMatchScore = match.score
+            val report = acc.scanAndPreFillVisibleForm()
+            btnScanAndFill.text = "Scan Job & Pre-Fill Fields"
 
-                tvMatchBadge.text = match.verdict
-                tvDetectedContext.text = "${report.snapshot.sourceApp}: ${report.snapshot.headline}"
-                tvStatusLog.text = buildString {
-                    append("Filled ${report.filledFields.size}/${report.snapshot.editableCount} visible fields. ")
-                    if (report.filledFields.isNotEmpty()) {
-                        append("Done: ${report.filledFields.joinToString(", ")}. ")
-                    }
-                    append("Review & tap Submit yourself.")
+            latestSource = report.snapshot.sourceApp
+            latestHeadline = report.snapshot.headline
+            val match = ProfileData.scoreJobText(report.snapshot.fullText)
+            latestMatchScore = match.score
+
+            tvMatchBadge.text = if (report.snapshot.fullText.isBlank()) "NO JOB" else match.verdict
+            tvDetectedContext.text = "${report.snapshot.sourceApp}: ${report.snapshot.headline}"
+            tvStatusLog.text = buildString {
+                if (report.snapshot.fullText.isBlank()) {
+                    append("Could not read job text. Open a LinkedIn or Indeed job screen and tap Scan again.")
+                } else if (report.filledFields.isNotEmpty()) {
+                    append("✓ Filled ${report.filledFields.size} field(s): ${report.filledFields.joinToString(", ")}. Review & tap Submit.")
+                } else if (report.snapshot.hasApplyButton) {
+                    append("Job matched! Tap 'Easy Apply / Apply' on ${report.snapshot.sourceApp}, then tap Scan again to pre-fill form fields.")
+                } else {
+                    append("Scanned ${report.snapshot.sourceApp} (${match.matchedKeywords.take(4).joinToString(", ").ifBlank { "general" }}). No empty text fields detected on this step — use 'Copy AI Note' or open the apply form.")
                 }
+            }
 
-                tvAiOutput.text = "Generating tailored application note..."
-                serviceScope.launch {
-                    val note = AiAnswerGenerator.generateTailoredNote(
-                        store.getGeminiApiKey(),
-                        report.snapshot.fullText
-                    )
-                    latestAiNote = note
-                    tvAiOutput.text = note
-                }
-            }, 220)
+            tvAiOutput.text = "Generating tailored application note..."
+            serviceScope.launch {
+                val note = AiAnswerGenerator.generateTailoredNote(
+                    store.getGeminiApiKey(),
+                    report.snapshot.fullText
+                )
+                latestAiNote = note
+                tvAiOutput.text = note
+            }
         }
 
         view.findViewById<Button>(R.id.btn_copy_cover).setOnClickListener {
